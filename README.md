@@ -17,11 +17,6 @@ Displays never talk to each other. Every message goes through the server.
 
 Requires Node 18+.
 
-```bash
-npm run setup    # installs both Server/ and Frontend/
-npm run dev      # server on :4000, web app on :5173
-```
-
 | Page       | URL                                    |
 | ---------- | -------------------------------------- |
 | Controller | `http://localhost:5173/controller`     |

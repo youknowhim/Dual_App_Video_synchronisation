@@ -479,12 +479,43 @@ differently per mode, on purpose:
 - **Production build** — there is no proxy, so the app calls the URL directly. Point it at the
   deployed backend before running `npm run build`.
 
-The two halves deploy independently:
+### Render (backend) + Vercel (frontend), step by step
 
-- **Server** — any Node host (Railway, Render, Fly). Set `CORS_ORIGIN` to the frontend's URL.
-- **Frontend** — any static host. Set `VITE_SERVER_URL` in `Frontend/.env` to the server's public
-  URL, then `npm run build`. Add a catch-all rewrite to `/index.html` so the client-side routes
-  work on refresh.
+**Backend on Render** — New Web Service → connect the repo:
+
+| Setting | Value |
+| ------- | ----- |
+| Root Directory | `Server` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Environment variable | `CORS_ORIGIN` = your Vercel URL, e.g. `https://your-app.vercel.app` |
+
+Render injects `PORT` automatically and `server.js` reads it. When it's live, verify it directly:
+`https://your-app.onrender.com/api/videos` must return the video JSON.
+
+**Frontend on Vercel** — New Project → connect the repo:
+
+| Setting | Value |
+| ------- | ----- |
+| Root Directory | `Frontend` |
+| Framework preset | Vite |
+| Environment variable | `VITE_SERVER_URL` = `https://your-app.onrender.com` |
+
+`Frontend/vercel.json` (in the repo) rewrites every path to `index.html`, so `/controller` and
+`/display/tv-1` work on refresh and as direct links.
+
+**The two classic "disconnected in production" mistakes:**
+
+1. **`VITE_SERVER_URL` not set on Vercel.** The committed `.env` says `localhost:4000`, and in a
+   visitor's browser localhost means *their* machine. Vite bakes env vars in at **build time**, so
+   after adding the variable you must **redeploy** — changing it alone does nothing. Check with
+   DevTools → Network → filter `socket`: the requests must go to your Render URL.
+2. **`http://` instead of `https://`.** The Vercel page is https; browsers silently block plain-http
+   requests from it (mixed content). Both URLs must be https, with no trailing slash.
+
+Also note: on Render's free tier the server sleeps after ~15 minutes idle. The first visitor waits
+up to a minute while it cold-starts, and every display reconnects on its own once it's up — that is
+the `disconnected → connected` flicker, not a bug.
 
 ## Socket events
 

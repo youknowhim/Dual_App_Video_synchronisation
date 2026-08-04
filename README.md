@@ -53,31 +53,31 @@ node -v    # v18.x or higher
 npm -v
 ```
 
-**2. Get the code and install** — from the repository root:
+**2. Get the code:**
 
 ```bash
-# Follow Exact steps
 git clone <repo-url>
 cd Dual_App_Video_synchronisation
-cd Frontend       
+```
+
+**3. Install and start both halves** — two terminals (or one split terminal):
+
+```bash
+# Terminal 1 — backend
+cd Server
 npm i
 npm run dev
-# swith terminal tab (open split terminal)
-cd server
+# → Server running on http://localhost:4000
+
+# Terminal 2 — frontend
+cd Frontend
 npm i
 npm run dev
-
+# → ➜  Local: http://localhost:5173/
 ```
 
-You should see both come up:
-
-```
-[server] Server running on http://localhost:4000
-[web]    ➜  Local:   http://localhost:5173/
-```
-
-Keep this terminal open — closing it stops both servers. To run the halves in separate terminals
-instead: `npm run dev:server` and `npm run dev:web`.
+Keep both terminals open — each one closes its half of the app. (Alternative: from the repository
+root, `npm run setup` once, then a single `npm run dev` starts both together.)
 
 **4. Open the three windows** (windows, not tabs — see above):
 
@@ -527,5 +527,5 @@ the `disconnected → connected` flicker, not a bug.
 | `control:seek`       | controller → server | Jump to a position                       |
 | `playback:state`     | server → all        | Authoritative state, sent on every change |
 | `display:report`     | display → server    | Position + state, every 500 ms           |
-| `playback:sync`      | server → one display| Correction: the position to seek to      |
+| `playback:sync`      | server → one display| Correction: target position + mode (hard seek or rate nudge) |
 | `controller:clients` | server → controllers| Display list with drift, twice a second  |

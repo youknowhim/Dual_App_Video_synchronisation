@@ -42,8 +42,12 @@ export function ControllerPage() {
   );
 
   return (
-    <main className="mx-auto max-w-6xl space-y-4 p-4">
-      <header className="flex items-center justify-between">
+    // Locked to the viewport on desktop: the page itself never scrolls, the
+    // client table and video list scroll inside their own panels instead — a
+    // dashboard should always be fully visible at a glance. Below lg the
+    // height cap comes off and the page scrolls normally.
+    <main className="mx-auto flex max-w-6xl flex-col gap-4 p-4 lg:h-dvh lg:overflow-hidden">
+      <header className="flex shrink-0 items-center justify-between">
         <div>
           <Link to="/" className="text-xs text-slate-500 hover:text-slate-300">
             ← Home
@@ -53,8 +57,8 @@ export function ControllerPage() {
         <Badge status={connected ? 'connected' : 'disconnected'} />
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
-        <div className="space-y-4">
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[1fr_20rem]">
+        <div className="flex min-h-0 flex-col gap-4">
           <PlaybackControls
             playback={playback}
             positionMs={expectedPosition(playback)}

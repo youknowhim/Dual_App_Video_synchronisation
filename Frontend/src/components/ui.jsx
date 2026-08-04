@@ -1,15 +1,17 @@
 /** Small shared building blocks, kept together because each is a few lines. */
 
-export function Card({ title, action, children }) {
+export function Card({ title, action, children, className = '', bodyClassName = 'p-4' }) {
   return (
-    <section className="rounded-lg border border-slate-700 bg-slate-800">
+    <section
+      className={`flex flex-col rounded-lg border border-slate-700 bg-slate-800 ${className}`}
+    >
       {title && (
-        <header className="flex items-center justify-between border-b border-slate-700 px-4 py-3">
+        <header className="flex shrink-0 items-center justify-between border-b border-slate-700 px-4 py-3">
           <h2 className="text-sm font-semibold">{title}</h2>
           {action}
         </header>
       )}
-      <div className="p-4">{children}</div>
+      <div className={bodyClassName}>{children}</div>
     </section>
   );
 }

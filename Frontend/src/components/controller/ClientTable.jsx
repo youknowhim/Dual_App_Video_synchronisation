@@ -35,7 +35,10 @@ export function ClientTable({ clients, driftThresholdMs }) {
         // One scroll container for both axes, so the sticky header works —
         // sticky positions against the nearest scrolling ancestor.
         <div className="min-h-0 flex-1 overflow-auto">
-          <table className="w-full text-left text-sm">
+          {/* min-w keeps the 7 columns readable on a phone: the table holds its
+              natural width and swipes sideways inside the scroll container,
+              instead of crushing every cell into a 360px screen. */}
+          <table className="w-full min-w-[42rem] text-left text-sm">
             {/* Sticky so the column names stay visible while the rows scroll. */}
             <thead className="sticky top-0 bg-slate-800 text-xs uppercase text-slate-400">
               <tr>

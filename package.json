@@ -1,0 +1,17 @@
+{
+  "name": "dual-app-video-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time multi-display video synchronization — controller, displays, and an authoritative Socket.IO server",
+  "scripts": {
+    "setup": "npm --prefix Server install && npm --prefix Frontend install",
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm --prefix Server run dev\" \"npm --prefix Frontend run dev\"",
+    "dev:server": "npm --prefix Server run dev",
+    "dev:web": "npm --prefix Frontend run dev",
+    "build": "npm --prefix Frontend run build",
+    "lint": "npm --prefix Frontend run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

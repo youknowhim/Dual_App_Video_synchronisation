@@ -109,6 +109,7 @@ Corrections counter for that display increments.
 | ------- | ------------- |
 | `[proxy] backend not up yet on http://localhost:4000` at startup | Vite booted faster than the backend. Harmless — the client retries and connects a second later. |
 | `Port 5173 is in use` | Another dev server is running. Vite picks the next port (5174) — use the URL it prints, or close the other process. |
+| `Port 4000 is already in use — another copy of this server is running` | Two `npm run dev` sessions are fighting. Close the other terminal, or free the port with `npx kill-port 4000`, then start again. |
 | Page loads but looks stale after a code change | Hard refresh: `Ctrl+Shift+R`. |
 | Everything says *disconnected* | The backend isn't running. Check the terminal running `npm run dev` is still open; restart it if not. |
 | Both displays stuck on *loading* forever | The sample videos stream from public CDNs, so the machine needs internet. Offline? Drop `.mp4` files into `Server/public/videos/` and point the catalog at them (next section). |

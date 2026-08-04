@@ -24,6 +24,19 @@ const httpServer = http.createServer(app);
 const io = new Server(httpServer, { cors: { origin: CORS_ORIGIN } });
 setupSocket(io);
 
+// A raw EADDRINUSE stack trace reads like a crash in the code. It almost
+// always just means another `npm run dev` is still running — say so.
+httpServer.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(
+      `Port ${PORT} is already in use — another copy of this server is running.\n` +
+      `Close the other terminal (or run: npx kill-port ${PORT}) and try again.`,
+    );
+    process.exit(1);
+  }
+  throw error;
+});
+
 httpServer.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

@@ -61,15 +61,17 @@ npm -v
 **2. Get the code and install** — from the repository root:
 
 ```bash
+# Follow Exact steps
 git clone <repo-url>
-cd Dual-App_Video_Sync
-npm run setup        # installs Server/ and Frontend/ dependencies
-```
-
-**3. Start both processes** — one command runs the backend and the frontend together:
-
-```bash
+cd Dual_App_Video_synchronisation
+cd Frontend       
+npm i
 npm run dev
+# swith terminal tab (open split terminal)
+cd server
+npm i
+npm run dev
+
 ```
 
 You should see both come up:

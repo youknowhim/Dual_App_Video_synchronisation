@@ -13,8 +13,8 @@ export function ClientTable({ clients, driftThresholdMs }) {
     <Card
       title="Connected displays"
       action={<span className="text-sm text-slate-400">{clients.length} connected</span>}
-      className="min-h-0 flex-1"
-      bodyClassName="flex min-h-0 flex-1 flex-col p-4"
+      className="min-h-0 min-w-0 flex-1"
+      bodyClassName="flex min-h-0 min-w-0 flex-1 flex-col p-4"
     >
       {/* Drift from a throttled tab is not a real measurement, so say so rather
           than letting the operator draw the wrong conclusion from the number. */}

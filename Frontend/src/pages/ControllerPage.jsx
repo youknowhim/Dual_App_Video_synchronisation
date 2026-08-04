@@ -58,7 +58,10 @@ export function ControllerPage() {
       </header>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[1fr_20rem]">
-        <div className="flex min-h-0 flex-col gap-4">
+        {/* min-w-0: grid children refuse to shrink below their content width
+            by default, so the wide table would stretch the whole page instead
+            of scrolling inside its panel. */}
+        <div className="flex min-h-0 min-w-0 flex-col gap-4">
           <PlaybackControls
             playback={playback}
             positionMs={expectedPosition(playback)}

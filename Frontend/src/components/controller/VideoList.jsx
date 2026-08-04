@@ -3,7 +3,11 @@ import { Card } from '../ui.jsx';
 
 export function VideoList({ videos, selectedId, onSelect }) {
   return (
-    <Card title="Videos" className="min-h-0" bodyClassName="min-h-0 flex-1 overflow-y-auto p-4">
+    <Card
+      title="Videos"
+      className="min-h-0 min-w-0"
+      bodyClassName="min-h-0 flex-1 overflow-y-auto p-4"
+    >
       <ul className="space-y-2">
         {videos.map((video) => (
           <li key={video.id}>
